@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pdb
+*.egg-info/
+.venv/
+venv/
+ENV/
+env/
+
+# macOS / Windows garbage
+.DS_Store
+Thumbs.db
+
+# Flask
+instance/
+*.log
+
+# VSCode
+.vscode/
+
+# Python virtualenv
+*/.venv/
+*/venv/
+
+# Byte-compiled / cache
+*.cache
+
+# Pytest / coverage
+.coverage
+htmlcov/
+
+# WSL temp
+*.swp
+*.swo
+
+# Node junk (if user adds JS later)
+node_modules/
+
+# Project-specific
+flask_app/static/superset_file_1763920509104.pdf

@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+from flask import Flask, render_template, request, send_from_directory, abort, redirect, url_for
+from pathlib import Path
+import json, shutil, os, re
+
+APP_DIR = Path(__file__).parent
+KB_DIR = APP_DIR.parent / "kb"   # assumes your kb/ folder is at ~/kb_assistant/kb
+INDEX_FILE = KB_DIR / "index.json"
+RESUME_SRC = Path("/mnt/data/superset_file_1763920509104.pdf")  # ChatGPT-provided file path (will copy if exists)
+RESUME_DST = APP_DIR / "static" / RESUME_SRC.name
+
+app = Flask(__name__, template_folder=str(APP_DIR / "templates"),
+            static_folder=str(APP_DIR / "static"))
+
+def load_index():
+    if not INDEX_FILE.exists():
+        return {"entries": [], "symptom_questions": []}
+    with open(INDEX_FILE, "r") as f:
+        return json.load(f)
+
+def read_md(fname):
+    p = KB_DIR / fname
+    try:
+        return p.read_text(encoding="utf-8")
+    except:
+        return ""
+
+def score_text(query, text):
+    qwords = re.findall(r"\w+", query.lower())
+    t = text.lower()
+    return sum(t.count(w) for w in qwords)
+
+@app.before_first_request
+def setup():
+    # copy resume into static if available (so UI can link to it)
+    try:
+        if RESUME_SRC.exists():
+            shutil.copy2(RESUME_SRC, RESUME_DST)
+    except Exception:
+        pass
+
+@app.route("/")
+def index():
+    index = load_index()
+    q = request.args.get("q","").strip()
+    results = []
+    if q:
+        for e in index.get("entries", []):
+            content = read_md(e.get("file",""))
+            s = score_text(q, e.get("title","") + " " + content)
+            if s>0:
+                results.append((s, e))
+        results.sort(key=lambda x: x[0], reverse=True)
+        results = [e for _,e in results]
+    else:
+        results = index.get("entries", [])
+    return render_template("index.html", entries=results, query=q, resume_present=RESUME_DST.exists())
+
+@app.route("/article/<aid>")
+def article(aid):
+    index = load_index()
+    ent = next((e for e in index.get("entries",[]) if e.get("id")==aid), None)
+    if not ent:
+        abort(404)
+    content = read_md(ent.get("file",""))
+    return render_template("article.html", entry=ent, content=content, resume_present=RESUME_DST.exists())
+
+@app.route("/symptom", methods=["GET","POST"])
+def symptom():
+    index = load_index()
+    if request.method == "POST":
+        selected = []
+        for q in index.get("symptom_questions", []):
+            key = q.get("keyword")
+            val = request.form.get(key)
+            if val == "on":
+                selected.append(key)
+        # filter entries: keep entries that have any of the selected keywords (OR behaviour)
+        hits = []
+        for e in index.get("entries", []):
+            kw = e.get("keywords", [])
+            if any(k in kw for k in selected):
+                hits.append(e)
+        return render_template("index.html", entries=hits, query="", symptom_mode=True, resume_present=RESUME_DST.exists())
+    else:
+        return render_template("symptom.html", questions=index.get("symptom_questions", []), resume_present=RESUME_DST.exists())
+
+@app.route("/static/<path:filename>")
+def static_file(filename):
+    # serve from flask static folder (already handled by Flask), but keep explicit route for clarity
+    return send_from_directory(str(APP_DIR / "static"), filename)
+
+if __name__=="__main__":
+    # run only on WSL/local
+    app.run(host="0.0.0.0", port=5000, debug=True)

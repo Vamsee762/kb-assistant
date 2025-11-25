@@ -1,0 +1,167 @@
+{
+  "entries": [
+    {
+      "id": "K001",
+      "title": "SSH Authentication Failures",
+      "file": "ssh.md",
+      "keywords": ["ssh", "auth", "password", "failed"]
+    },
+    {
+      "id": "K002",
+      "title": "DNS Resolution Issues",
+      "file": "dns.md",
+      "keywords": ["dns", "nameserver", "resolve"]
+    },
+    {
+      "id": "K003",
+      "title": "Disk Full (/var)",
+      "file": "disk.md",
+      "keywords": ["disk", "full", "space", "df"]
+    },
+    {
+      "id": "K004",
+      "title": "systemd Service Startup Failures",
+      "file": "systemd.md",
+      "keywords": ["systemd", "service", "failed", "journal"]
+    },
+    {
+      "id": "K005",
+      "title": "High CPU Usage Troubleshooting",
+      "file": "cpu.md",
+      "keywords": ["cpu", "high cpu", "load", "performance", "process"]
+    },
+    {
+      "id": "K006",
+      "title": "High Memory Usage / Memory Leak",
+      "file": "memory.md",
+      "keywords": ["memory", "ram", "leak", "usage", "process"]
+    },
+    {
+      "id": "K007",
+      "title": "Network Connectivity Issues (Ping/ICMP)",
+      "file": "ping.md",
+      "keywords": ["icmp", "ping", "network", "connectivity", "packet loss"]
+    },
+    {
+      "id": "K008",
+      "title": "Firewall Blocking Traffic",
+      "file": "firewall.md",
+      "keywords": ["firewall", "ufw", "iptables", "blocked", "port"]
+    },
+    {
+      "id": "K009",
+      "title": "Port Already in Use",
+      "file": "port_in_use.md",
+      "keywords": ["port", "in use", "socket", "bind error", "address already in use"]
+    },
+    {
+      "id": "K010",
+      "title": "Service Crashing Repeatedly",
+      "file": "service_crash.md",
+      "keywords": ["crash", "segfault", "restart", "systemd", "fault"]
+    },
+    {
+      "id": "K011",
+      "title": "Slow Internet / High Latency",
+      "file": "latency.md",
+      "keywords": ["latency", "slow", "ping", "network speed", "packet loss"]
+    },
+    {
+      "id": "K012",
+      "title": "Unable to Mount Filesystem",
+      "file": "mount.md",
+      "keywords": ["mount", "fstab", "filesystem", "ext4", "mount error"]
+    },
+    {
+      "id": "K013",
+      "title": "Permission Denied Errors",
+      "file": "permissions.md",
+      "keywords": ["permission", "chmod", "chown", "access denied"]
+    },
+    {
+      "id": "K014",
+      "title": "Cron Jobs Not Running",
+      "file": "cron.md",
+      "keywords": ["cron", "crontab", "scheduled", "job not running"]
+    },
+    {
+      "id": "K015",
+      "title": "Time Sync / NTP Issues",
+      "file": "ntp.md",
+      "keywords": ["time", "clock", "ntp", "timedatectl"]
+    },
+    {
+      "id": "K016",
+      "title": "Package Installation Errors (APT)",
+      "file": "apt.md",
+      "keywords": ["apt", "package", "install error", "broken", "dependency"]
+    },
+    {
+      "id": "K017",
+      "title": "Kernel Panic / System Not Booting",
+      "file": "kernel_panic.md",
+      "keywords": ["kernel", "panic", "initramfs", "boot failure"]
+    },
+    {
+      "id": "K018",
+      "title": "User Account Locked / Login Disabled",
+      "file": "account_locked.md",
+      "keywords": ["account", "locked", "login", "disabled", "pam"]
+    },
+    {
+      "id": "K019",
+      "title": "SSH Key Not Working",
+      "file": "ssh_key.md",
+      "keywords": ["ssh", "key", "authorized_keys", "public key", "permissions"]
+    },
+    {
+      "id": "K020",
+      "title": "Broken Symbolic Links",
+      "file": "symlink.md",
+      "keywords": ["symlink", "symbolic link", "broken link", "ln -s"]
+    },
+    {
+      "id": "K021",
+      "title": "Hostname Resolution Issues (Hosts File)",
+      "file": "hosts.md",
+      "keywords": ["hosts", "hostname", "resolution", "local dns"]
+    },
+    {
+      "id": "K022",
+      "title": "Service Listening on Wrong Interface",
+      "file": "interface_bind.md",
+      "keywords": ["bind", "interface", "0.0.0.0", "127.0.0.1", "listen"]
+    },
+    {
+      "id": "K023",
+      "title": "Disk I/O Bottlenecks",
+      "file": "disk_io.md",
+      "keywords": ["disk", "i/o", "slow", "iostat", "performance"]
+    },
+    {
+      "id": "K024",
+      "title": "Environment Variable Not Loaded",
+      "file": "env.md",
+      "keywords": ["environment", "variable", "export", "profile", "env"]
+    }
+  ],
+
+  "symptom_questions": [
+    {
+      "q": "Login/authentication failures?",
+      "keyword": "auth"
+    },
+    {
+      "q": "DNS/hostname issues?",
+      "keyword": "dns"
+    },
+    {
+      "q": "Disk full or no-space errors?",
+      "keyword": "disk"
+    },
+    {
+      "q": "Service failing to start?",
+      "keyword": "systemd"
+    }
+  ]
+}
